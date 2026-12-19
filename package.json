@@ -1,0 +1,24 @@
+{
+  "name": "slick-patcher",
+  "version": "0.2.0",
+  "description": "Verified HDiffPatch application for browsers, workers and Node",
+  "type": "module",
+  "license": "MIT OR Apache-2.0",
+  "engines": { "node": ">=20" },
+  "exports": {
+    ".": { "types": "./web/slick-patch.d.ts", "import": "./web/slick-patch.js" },
+    "./worker": { "types": "./web/worker-client.d.ts", "import": "./web/worker-client.js" },
+    "./hpatch.wasm": "./dist/hpatch.wasm",
+    "./package.json": "./package.json"
+  },
+  "files": ["web/slick-patch.js", "web/slick-patch.d.ts", "web/worker-client.js", "web/worker-client.d.ts", "web/patch-worker.js", "web/README.md", "dist/hpatch.wasm", "dist/release.json", "LICENSE-MIT", "LICENSE-APACHE", "THIRD-PARTY-NOTICES"],
+  "scripts": {
+    "build": "bash web/hpatch/build.sh && node web/package-release.mjs",
+    "prepack": "npm run build",
+    "test": "node --test web/test.mjs web/e2e.test.mjs",
+    "test:browser": "playwright test",
+    "test:types": "tsc -p web/types-test/tsconfig.json",
+    "test:package": "node --test web/package.test.mjs"
+  },
+  "devDependencies": { "@playwright/test": "1.63.0", "typescript": "7.0.2" }
+}

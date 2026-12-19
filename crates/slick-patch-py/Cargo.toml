@@ -1,0 +1,18 @@
+[package]
+name = "slick-patch-py"
+description = "Python bindings for slick-patch (built with maturin)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lib]
+name = "_native"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.22", features = ["extension-module"] }
+serde_json.workspace = true
+slick-patch = { workspace = true }
+slick-patch-edit = { path = "../slick-patch-edit", version = "0.2.0" }

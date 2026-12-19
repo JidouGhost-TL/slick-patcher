@@ -1,0 +1,13 @@
+[package]
+name = "slick-patch-edit"
+description = "Verified in-place binary edit scripts: the shared executor behind native, metadata, text, and save edits"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+regex = "1"
+serde.workspace = true
+serde_json.workspace = true
+slick-patch = { path = "../slick-patch", version = "0.2.0", default-features = false }

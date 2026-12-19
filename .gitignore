@@ -1,0 +1,23 @@
+/target/
+**/target/
+.venv/
+dist/*
+*.so
+*.pyd
+__pycache__/
+*.egg-info/
+.python-version
+
+# vendored hdiff build outputs
+third_party/hdiff/hdiffz
+third_party/hdiff/hpatchz
+third_party/hdiff/unit_test
+third_party/**/*.o
+third_party/**/*.a
+
+node_modules/
+playwright-report/
+test-results/
+*.tgz
+
+/crates/slick-patch/native/vendor/

@@ -1,0 +1,10 @@
+import { createPatcher, applyRouteFile, applyRouteFileToWritable, type RouteEntry, memoryReader } from 'slick-patcher';
+import { applyRouteFileInWorker } from 'slick-patcher/worker';
+const entry: RouteEntry = { path: 'a', from_sha256: null, to_sha256: 'abc', output_bytes: 0, parts: [{ name: 'a.diff', bytes: 1, sha256: 'abc' }] };
+const patcher = await createPatcher();
+patcher.apply(new Uint8Array(), new Uint8Array(), undefined, 0);
+await applyRouteFile(patcher, entry, { oldReader: memoryReader(new Uint8Array()), downloadConcurrency: 2, memoryBudgetBytes: 1000 });
+const writable = { async write(chunk: Uint8Array) { void chunk; }, async close() {}, async abort() {} };
+await applyRouteFileToWritable(patcher, entry, writable);
+declare const outputFile: FileSystemFileHandle;
+await applyRouteFileInWorker(entry, { outputFile, onProgress: p => console.log(p.bytes) });

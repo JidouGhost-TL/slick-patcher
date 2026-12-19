@@ -1,0 +1,31 @@
+[build-system]
+requires = ["maturin>=1,<2"]
+build-backend = "maturin"
+
+[project]
+name = "slick-patch"
+version = "0.2.0"
+description = "Shared binary-patch foundation: zstd deltas, segmentation planner, patch-set model"
+requires-python = ">=3.10"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-*", "THIRD-PARTY-NOTICES"]
+
+[tool.maturin]
+bindings = "pyo3"
+manifest-path = "crates/slick-patch-py/Cargo.toml"
+python-source = "python"
+module-name = "slick_patch._native"
+features = ["pyo3/extension-module"]
+include = [
+  { path = "third_party/hdiff/**/*.h", format = "sdist" },
+  { path = "third_party/hdiff/**/*.c", format = "sdist" },
+  { path = "third_party/hdiff/**/*.cpp", format = "sdist" },
+  { path = "third_party/zstd/lib/**/*.h", format = "sdist" },
+  { path = "third_party/hdiff/LICENSE", format = "sdist" },
+  { path = "third_party/VERSIONS", format = "sdist" },
+  { path = "THIRD-PARTY-NOTICES", format = "sdist" },
+  { path = "LICENSE-*", format = "sdist" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]
